@@ -1,0 +1,44 @@
+{
+ "pourover": {
+  "source": "Pixabay",
+  "id": 9817670,
+  "page": "https://pixabay.com/photos/coffee-caf%C3%A9-latte-cappuccino-9817670/",
+  "photographer": "CHERNYSHart",
+  "licence": "Pixabay Content License (free commercial use, no attribution required)"
+ },
+ "home-brew": {
+  "source": "Pixabay",
+  "id": 5252379,
+  "page": "https://pixabay.com/photos/fresh-coffee-black-coffee-coffee-5252379/",
+  "photographer": "DiDeeChen",
+  "licence": "Pixabay Content License (free commercial use, no attribution required)"
+ },
+ "roaster": {
+  "source": "Pixabay",
+  "id": 6487099,
+  "page": "https://pixabay.com/photos/coffee-coffee-roasting-6487099/",
+  "photographer": "ClaroCafe",
+  "licence": "Pixabay Content License (free commercial use, no attribution required)"
+ },
+ "beans-hands": {
+  "source": "Pixabay",
+  "id": 4591173,
+  "page": "https://pixabay.com/photos/coffee-coffee-beans-aroma-roasted-4591173/",
+  "photographer": "gedsarts",
+  "licence": "Pixabay Content License (free commercial use, no attribution required)"
+ },
+ "desk-latte": {
+  "source": "Pixabay",
+  "id": 5464534,
+  "page": "https://pixabay.com/photos/coffee-espresso-office-breakfast-5464534/",
+  "photographer": "Legentheri",
+  "licence": "Pixabay Content License (free commercial use, no attribution required)"
+ },
+ "desk-mug": {
+  "source": "Pixabay",
+  "id": 2618795,
+  "page": "https://pixabay.com/photos/coffee-cup-mug-office-desk-2618795/",
+  "photographer": "StockSnap",
+  "licence": "Pixabay Content License (free commercial use, no attribution required)"
+ }
+}

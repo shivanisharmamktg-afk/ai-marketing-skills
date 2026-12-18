@@ -1,0 +1,264 @@
+{
+  "name": "Weekly content ideas (Reddit trends -> Claude -> Google Sheet)",
+  "nodes": [
+    {
+      "id": "d75360a9-4076-427f-8bcf-76342e952f28",
+      "name": "Every Monday 9 am",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        200
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "weeksInterval": 1,
+              "triggerAtDay": [
+                1
+              ],
+              "triggerAtHour": 9
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "d4617084-6363-41fd-a71d-3926cb2cdea7",
+      "name": "r/Coffee top this week",
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1,
+      "position": [
+        240,
+        100
+      ],
+      "parameters": {
+        "url": "https://www.reddit.com/r/Coffee/top/.rss?t=week",
+        "options": {}
+      }
+    },
+    {
+      "id": "c5cefcfb-8b18-44ea-9e46-c40739abf864",
+      "name": "r/pourover top this week",
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1,
+      "position": [
+        240,
+        300
+      ],
+      "parameters": {
+        "url": "https://www.reddit.com/r/pourover/top/.rss?t=week",
+        "options": {}
+      }
+    },
+    {
+      "id": "2ec96201-deaf-4bdd-bc6d-329bc5877323",
+      "name": "Combine feeds",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3,
+      "position": [
+        480,
+        200
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "c0ef88bb-2fca-4f92-986c-b7f9cc969f81",
+      "name": "Build Claude request (content-ideas skill)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        720,
+        200
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "// Collect this week's top posts and build the Claude request.\nconst posts = $input.all().map(i => ({ title: i.json.title, link: i.json.link }))\n  .filter(p => p.title).slice(0, 25);\n\nconst SKILL = \"# Content ideas engine\\n\\nThis is the ideation system I use for short-form content. It's built on the creator playbook popularised by Jun Yuh: decide **why** a post exists before deciding **what format** it is, and earn the viewer's attention every few seconds.\\n\\n## How ideas are generated\\n1. Read the brief. If the account, audience or goal is missing, pick the best fit and say why in one line.\\n2. For each idea, pick the **pillar** first, then the format:\\n   - **Skills**: teach something useful (gets saves).\\n   - **Passion**: show what you care about (gets shares).\\n   - **Story**: show who you are (gets follows).\\n   Formats: talking head, carousel, non-talking Reel. Never pick the format first.\\n3. Every idea needs a sharp angle: one specific person, one specific pain or belief. If an idea is generic, sharpen it or drop it.\\n4. Give a shortlist of idea cards first. Build out only the ones that get picked.\\n\\n## Idea card\\n- Working title\\n- Pillar + format, with one line on why this format fits\\n- Angle: who it's for and the exact pain or belief it hits\\n- 3 hooks, one of each type: **challenge a belief**, **call out a specific person**, **instant curiosity**. Mark your pick.\\n- Arc: Problem -> Pursuit -> Payoff, one line each. The payoff stays hidden until the end.\\n- Why it could outperform: the save, share or follow trigger\\n\\n## Full build (once an idea is picked)\\nWrite 5 hooks of different types and mark your pick. Then build on Problem -> Pursuit -> Payoff, with Hook -> Value -> Rehook inside it.\\n- **Non-talking Reel**: a frame-by-frame table: # | On-screen text | Visual | Audio cue | Seconds. Each line must be readable aloud before the cut.\\n- **Carousel**: slide by slide, slide 1 = hook only. Output in the `carousel` skill's JSON so it can be rendered.\\n- **Talking head**: three layered hooks (TITLE on screen, VERBAL first line, VISUAL what we see), each saying something different. Then a 10-second credibility line, value beats, rehooks and payoff.\\n- Always end with a caption (adds something new, doesn't repeat the slides) and an audio mood.\\n\\n## Quality check (pass/fail, shown on full builds)\\n- Hook: would a stranger stop in 1 to 2 seconds? Is it specific?\\n- Layered hooks: do title, verbal and visual each say something different?\\n- Value: does it reframe, compare, or break something down?\\n- Rehook: is there a shift, number or visual change every few seconds?\\n- Arc: problem named, pursuit shown, payoff held back?\\n- Credibility: earned through experience, placed after the problem?\\n- Readability: can every line be read aloud before the next frame?\\nFix anything that fails before showing it.\\n\\n## Rules\\n- Don't invent stats, studies or testimonials. Flag claims that need a source.\\n- Be blunt. If an idea is weak, say so and offer a stronger angle.\\n\\n## Automation\\n`workflows/n8n/weekly-content-ideas.json` runs this skill every Monday on the week's trending Reddit and YouTube topics in your niche and drops 10 idea cards into a Google Sheet for review.\\n\";\nconst BRAND = \"# Brewlane: demo brand brief\\n\\n> Brewlane is a made-up brand. It exists so every skill and tool in this repo has the same brand to work on. Swap this file for your own brand brief and everything else keeps working.\\n\\n## The business\\n- Specialty coffee, roasted in Bengaluru, sold online across India.\\n- Products: single-estate beans from Chikmagalur and Coorg, drip bags, cold brew concentrate.\\n- Price: Rs 650 to Rs 900 for 250g beans. Drip bags Rs 450 for a box of 10.\\n- Sold on its own site, Amazon and quick-commerce apps in 6 cities.\\n\\n## Who we talk to\\n1. **The first-jobber** (22 to 27). Drinks cafe coffee 3 times a week, spends more than they'd like, wants good coffee at home without equipment.\\n2. **The home brewer** (25 to 35). Owns a French press or pour-over. Cares about origin, roast date and grind.\\n3. **The gifter.** Wants something that feels considered, not another hamper.\\n\\n## What we stand for\\nGood coffee shouldn't need a barista or a Rs 40,000 machine. Brewlane makes the cafe cup easy at home, and tells you exactly where it came from.\\n\\n## Proof points (use only these)\\n- Roast date printed on every pack. Ships within 72 hours of roasting.\\n- Every pack names the estate and the farmer.\\n- Drip bags need only hot water and a mug.\\n\\n## Voice\\n- **Plain.** Say it the way you'd say it to a friend at work.\\n- **Specific.** \\\"Roasted on Tuesday\\\" beats \\\"freshly roasted\\\".\\n- **Warm, a bit dry.** Light humour is fine. Never zany.\\n- **Confident, not loud.** No exclamation marks in headlines. No \\\"game-changer\\\".\\n\\n## Words we use / avoid\\n| Use | Avoid |\\n|---|---|\\n| coffee, cup, brew | elixir, nectar, journey |\\n| roasted on (date) | artisanal, curated |\\n| easy, quick | effortless, seamless |\\n| estate name, farmer's name | \\\"ethically sourced\\\" with no detail |\\n\\n## Visual identity (used by the carousel and ad tools)\\n- Cream `#F4EEE4`, Espresso `#2B1D16`, one accent Terracotta `#C8553D`, Sand `#E3D5C1`\\n- Headlines: Fraunces (serif). Body: Inter.\\n- One idea per slide, lots of space, real product photography where possible.\\n\";\n\nconst request = {\n  model: 'claude-opus-5-5',\n  max_tokens: 16000,\n  thinking: { type: 'adaptive' },\n  output_config: { effort: 'medium' },\n  fallbacks: 'default',\n  system: SKILL + '\\n\\n# Brand brief\\n' + BRAND,\n  messages: [{\n    role: 'user',\n    content: 'Here are this week\\'s most upvoted posts from coffee communities. Use them as signals of what people care about right now. ' +\n      'Give me 10 idea cards (shortlist mode). Reply with ONLY a JSON array, no prose. Each item: ' +\n      '{\"title\",\"pillar\",\"format\",\"angle\",\"hook_belief\",\"hook_person\",\"hook_curiosity\",\"picked_hook\",\"problem\",\"pursuit\",\"payoff\",\"why\",\"source_link\"}.\\n\\n' +\n      posts.map((p, i) => `${i + 1}. ${p.title} (${p.link})`).join('\\n')\n  }]\n};\nreturn [{ json: { request } }];"
+      }
+    },
+    {
+      "id": "064eb813-1229-4c2e-984b-b9842c35a9fb",
+      "name": "Claude: generate idea cards",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        960,
+        200
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.anthropic.com/v1/messages",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "anthropic-version",
+              "value": "2023-06-01"
+            },
+            {
+              "name": "anthropic-beta",
+              "value": "server-side-fallback-2026-07-01"
+            },
+            {
+              "name": "content-type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.request) }}",
+        "options": {
+          "timeout": 300000
+        }
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "",
+          "name": "Anthropic API key (x-api-key)"
+        }
+      },
+      "notes": "Header Auth credential: name = x-api-key, value = your Anthropic API key."
+    },
+    {
+      "id": "322cd778-2903-4ed9-bba4-250ae534b283",
+      "name": "Parse idea cards",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1200,
+        200
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "// Pull the text block out of Claude's reply and turn the JSON array into sheet rows.\nconst res = $input.first().json;\nif (res.stop_reason === 'refusal') throw new Error('Claude declined this request: ' + JSON.stringify(res.stop_details));\nconst text = (res.content || []).filter(b => b.type === 'text').map(b => b.text).join('');\nconst json = text.slice(text.indexOf('['), text.lastIndexOf(']') + 1);\nconst ideas = JSON.parse(json);\nconst week = new Date().toISOString().slice(0, 10);\nreturn ideas.map(i => ({ json: { week, status: 'to review', ...i } }));"
+      }
+    },
+    {
+      "id": "c6f2949d-2337-43c9-8588-5afb7e8c9b64",
+      "name": "Add to ideas sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        1440,
+        200
+      ],
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "url",
+          "value": "PASTE_YOUR_GOOGLE_SHEET_URL"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Ideas"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {}
+        },
+        "options": {}
+      },
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Every Monday 9 am": {
+      "main": [
+        [
+          {
+            "node": "r/Coffee top this week",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "r/pourover top this week",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "r/Coffee top this week": {
+      "main": [
+        [
+          {
+            "node": "Combine feeds",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "r/pourover top this week": {
+      "main": [
+        [
+          {
+            "node": "Combine feeds",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Combine feeds": {
+      "main": [
+        [
+          {
+            "node": "Build Claude request (content-ideas skill)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Claude request (content-ideas skill)": {
+      "main": [
+        [
+          {
+            "node": "Claude: generate idea cards",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Claude: generate idea cards": {
+      "main": [
+        [
+          {
+            "node": "Parse idea cards",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse idea cards": {
+      "main": [
+        [
+          {
+            "node": "Add to ideas sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

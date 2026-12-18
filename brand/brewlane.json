@@ -1,0 +1,17 @@
+{
+  "name": "brewlane",
+  "wordmark": "brewlane",
+  "handle": "@brewlane.coffee",
+  "colors": {
+    "paper": "#F4EEE4",
+    "ink": "#2B1D16",
+    "accent": "#C8553D",
+    "sand": "#E3D5C1",
+    "muted": "#7A6A5E"
+  },
+  "fonts": {
+    "head": "Fraunces",
+    "body": "Inter",
+    "googleCss": "https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..800;1,9..144,400..800&family=Inter:wght@400;500;600;700&display=swap"
+  }
+}

@@ -1,0 +1,42 @@
+
+Human score: 0/100  (73 words, 13 flags)
+
+- [ai-word] line 1: "Elevate"
+    why: Stock AI vocabulary. Readers now spot these instantly.
+    fix: Use the plain word you'd say out loud.
+- [emoji-bullet] line 1: "☕ Elevate your mornings with Brewlane!"
+    why: Emoji bullets are a common AI/LinkedIn template tell.
+    fix: Use plain lines or a simple dash.
+- [ai-word] line 3: "artisanal"
+    why: Stock AI vocabulary. Readers now spot these instantly.
+    fix: Use the plain word you'd say out loud.
+- [ai-word] line 3: "crafted"
+    why: Stock AI vocabulary. Readers now spot these instantly.
+    fix: Use the plain word you'd say out loud.
+- [ai-word] line 3: "unlock"
+    why: Stock AI vocabulary. Readers now spot these instantly.
+    fix: Use the plain word you'd say out loud.
+- [ai-phrase] line 3: "In today's fast-paced world"
+    why: Filler phrases that signal templated AI copy.
+    fix: Cut it and start with the point.
+- [ai-word] line 5: "seamless"
+    why: Stock AI vocabulary. Readers now spot these instantly.
+    fix: Use the plain word you'd say out loud.
+- [ai-word] line 5: "game-changer"
+    why: Stock AI vocabulary. Readers now spot these instantly.
+    fix: Use the plain word you'd say out loud.
+- [ai-phrase] line 5: "Whether you're a busy professional or a"
+    why: Filler phrases that signal templated AI copy.
+    fix: Cut it and start with the point.
+- [not-x-but-y] line 5: "It's not just coffee, it's"
+    why: 'It's not X, it's Y' is the most overused AI construction.
+    fix: Just say Y.
+- [engagement-bait] line 7: "Agree?"
+    why: Generic engagement bait lowers trust.
+    fix: Ask a specific question only your reader can answer, or end on a fact.
+- [em-dash-heavy] whole text: "1 em-dashes in 73 words"
+    why: Heavy em-dash use is one of the most recognised AI tells.
+    fix: Use full stops, commas or brackets instead.
+- [moral-ending] line 7: "At the end of the day, you deserve the best. Agree?"
+    why: Ending by stating the lesson is the strongest structural AI tell.
+    fix: Delete the line and end on the last concrete fact.

@@ -1,0 +1,252 @@
+{
+  "name": "Repurpose new transcript (Drive -> Claude -> review email)",
+  "nodes": [
+    {
+      "id": "458790f1-423a-40ac-9a22-d7099c5e1fa5",
+      "name": "New transcript in Drive folder",
+      "type": "n8n-nodes-base.googleDriveTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        200
+      ],
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyHour"
+            }
+          ]
+        },
+        "triggerOn": "specificFolder",
+        "folderToWatch": {
+          "__rl": true,
+          "mode": "url",
+          "value": "PASTE_DRIVE_FOLDER_URL"
+        },
+        "event": "fileCreated",
+        "options": {}
+      },
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "id": "78923b80-8bad-4a75-ae07-f851edbe9ebe",
+      "name": "Download transcript",
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        240,
+        200
+      ],
+      "parameters": {
+        "operation": "download",
+        "fileId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $json.id }}"
+        },
+        "options": {
+          "googleFileConversion": {
+            "conversion": {
+              "docsToFormat": "text/plain"
+            }
+          }
+        }
+      },
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "id": "6b7e9eee-46d3-4dd0-a314-3b6870fcb1fe",
+      "name": "Read text",
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1,
+      "position": [
+        480,
+        200
+      ],
+      "parameters": {
+        "operation": "text",
+        "options": {}
+      }
+    },
+    {
+      "id": "a678c747-41aa-46d3-b7cb-1328d7d4abb5",
+      "name": "Build Claude request (repurpose skill)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        720,
+        200
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "// Build the Claude request from the uploaded transcript.\nconst transcript = $input.first().json.data;\nconst fileName = $('New transcript in Drive folder').first().json.name;\nconst SKILL = \"# Repurpose one long piece into a week of content\\n\\nContent teams are asked to \\\"repurpose\\\" in almost every JD. Done badly, it means pasting the same summary everywhere. Done well, each platform gets a different angle cut from the same source, written the way people use that platform.\\n\\n## Inputs\\n- The source: transcript, article or notes. Longer is fine.\\n- The brand brief (demo: `brand/brewlane.md`).\\n- Optional: which platforms, and the goal (reach, saves, leads).\\n\\n## Step 1: Mine the source\\nBefore writing anything, pull out and list:\\n- **Moments**: 5 to 8 specific stories, numbers, opinions or surprising lines. Quote them with a timestamp or paragraph reference.\\n- **Tensions**: anything that goes against what most people believe.\\n- **How-tos**: any steps or process that can be taught.\\n\\nRank the moments by how well they'd stop a stranger scrolling. Only the top ones get used. Never invent a moment that isn't in the source.\\n\\n## Step 2: Match moments to formats\\n| Format | Best moment type | Shape |\\n|---|---|---|\\n| Instagram carousel | How-to or list | 5 to 7 slides. Slide 1 = hook only. One idea per slide. Last slide = save/follow reason. |\\n| Reel / Short (x2) | Tension or story | 20 to 40 seconds. Hook in first 2 seconds on screen AND spoken. Payoff held to the end. |\\n| LinkedIn post | Opinion or lesson with proof | Use the `linkedin-post` skill rules. |\\n| X / Threads | List or tension | Hook post + 4 to 6 posts, each works alone. |\\n| Newsletter section | The deepest idea | 150 to 250 words, one link. |\\n| Quote cards (x3) | The best single lines | Under 20 words each, word for word from the source. |\\n\\nEach format must use a **different** main moment or a different angle on it. If two pieces say the same thing, change one.\\n\\n## Step 3: Write\\n- Follow `skills/brand-voice` rules.\\n- Write natively: carousels are skimmed, Reels are heard, LinkedIn is read in the feed preview, newsletters are read slowly.\\n- Keep source quotes exact. Mark paraphrases clearly.\\n\\n## Output\\n1. **Moment map**: the ranked list from Step 1, with where each one is used.\\n2. Each piece, under its own heading, ready to paste.\\n3. **Posting plan**: a 7-day table (day, platform, piece, goal).\\n4. Carousel slides also as JSON in the format `tools/carousel/render.mjs` reads, so they can be rendered straight away.\\n\\n## Quality check\\n- [ ] Every piece traces back to a real moment in the source\\n- [ ] No two pieces lead with the same idea\\n- [ ] Every hook makes sense to someone who hasn't seen the source\\n- [ ] Slop check passes on all copy\\n\";\nconst VOICE = \"# Brand voice\\n\\nMost AI copy fails in two ways. It sounds like every other brand, and it sounds like a machine. This skill fixes both: it loads the brand's voice, then checks the draft against the patterns that give AI writing away.\\n\\n## Before writing\\n1. Read the brand brief (for the demo, `brand/brewlane.md`). Note the audience, proof points and the use/avoid word list.\\n2. If the task doesn't say who the copy is for, pick one audience from the brief and say which in one line.\\n3. Only use proof points from the brief. If the copy needs a fact you don't have, write `[NEED: fact]` instead of inventing one.\\n\\n## Writing rules\\n- **One reader, one idea.** If a piece is trying to say two things, split it or cut one.\\n- **Open with the most interesting true thing.** Not a question, not a scene-setter.\\n- **Specific beats general.** A date, a place, a number, a name. \\\"Roasted on Tuesday\\\" over \\\"freshly roasted\\\".\\n- **Say the feeling plainly.** \\\"I was annoyed\\\" over \\\"something in me tightened\\\".\\n- **Stop when the point is made.** Don't add a last line that explains the lesson.\\n- **Short words.** If a 9-year-old wouldn't know the word, there's usually a simpler one.\\n\\n## AI tells to remove\\nRun `node tools/slop-check/slop-check.mjs <file>` for the mechanical ones. It flags:\\n- Stock AI words: delve, elevate, unlock, seamless, game-changer, tapestry, testament, realm, landscape (figurative), navigate (figurative), \\\"in today's fast-paced world\\\".\\n- \\\"It's not X, it's Y\\\" and \\\"not just X, but Y\\\" constructions.\\n- Rule-of-three lists used out of habit (\\\"faster, smarter, better\\\").\\n- Em-dashes used as the main punctuation.\\n- Ending on a moral (\\\"Because at the end of the day...\\\").\\n- Hype punctuation: exclamation marks in headlines, emoji used as bullets.\\n\\nThen do the judgment pass the script can't:\\n1. Read the last line. If it states the lesson, delete it and check the piece still works.\\n2. Find every vague phrase (\\\"a major brand\\\", \\\"many customers\\\") and make it specific or flag it.\\n3. Read it aloud. Any sentence you wouldn't say to a colleague gets rewritten.\\n\\n## When reviewing someone else's draft\\nGive line-level notes: the original line, what's wrong in a few words, and the fixed line. Don't rewrite the whole thing unless it's beyond saving; if it is, say so and suggest a better angle.\\n\\n## Output\\n- The copy.\\n- A 3-line check: audience, the one idea, any `[NEED: ...]` flags.\\n\";\nconst BRAND = \"# Brewlane: demo brand brief\\n\\n> Brewlane is a made-up brand. It exists so every skill and tool in this repo has the same brand to work on. Swap this file for your own brand brief and everything else keeps working.\\n\\n## The business\\n- Specialty coffee, roasted in Bengaluru, sold online across India.\\n- Products: single-estate beans from Chikmagalur and Coorg, drip bags, cold brew concentrate.\\n- Price: Rs 650 to Rs 900 for 250g beans. Drip bags Rs 450 for a box of 10.\\n- Sold on its own site, Amazon and quick-commerce apps in 6 cities.\\n\\n## Who we talk to\\n1. **The first-jobber** (22 to 27). Drinks cafe coffee 3 times a week, spends more than they'd like, wants good coffee at home without equipment.\\n2. **The home brewer** (25 to 35). Owns a French press or pour-over. Cares about origin, roast date and grind.\\n3. **The gifter.** Wants something that feels considered, not another hamper.\\n\\n## What we stand for\\nGood coffee shouldn't need a barista or a Rs 40,000 machine. Brewlane makes the cafe cup easy at home, and tells you exactly where it came from.\\n\\n## Proof points (use only these)\\n- Roast date printed on every pack. Ships within 72 hours of roasting.\\n- Every pack names the estate and the farmer.\\n- Drip bags need only hot water and a mug.\\n\\n## Voice\\n- **Plain.** Say it the way you'd say it to a friend at work.\\n- **Specific.** \\\"Roasted on Tuesday\\\" beats \\\"freshly roasted\\\".\\n- **Warm, a bit dry.** Light humour is fine. Never zany.\\n- **Confident, not loud.** No exclamation marks in headlines. No \\\"game-changer\\\".\\n\\n## Words we use / avoid\\n| Use | Avoid |\\n|---|---|\\n| coffee, cup, brew | elixir, nectar, journey |\\n| roasted on (date) | artisanal, curated |\\n| easy, quick | effortless, seamless |\\n| estate name, farmer's name | \\\"ethically sourced\\\" with no detail |\\n\\n## Visual identity (used by the carousel and ad tools)\\n- Cream `#F4EEE4`, Espresso `#2B1D16`, one accent Terracotta `#C8553D`, Sand `#E3D5C1`\\n- Headlines: Fraunces (serif). Body: Inter.\\n- One idea per slide, lots of space, real product photography where possible.\\n\";\nconst request = {\n  model: 'claude-opus-5-5',\n  max_tokens: 32000,\n  thinking: { type: 'adaptive' },\n  output_config: { effort: 'high' },\n  fallbacks: 'default',\n  system: SKILL + '\\n\\n# Voice rules\\n' + VOICE + '\\n\\n# Brand brief\\n' + BRAND,\n  messages: [{ role: 'user', content: 'Repurpose this transcript into the full content pack. Output Markdown.\\n\\n<transcript>\\n' + transcript + '\\n</transcript>' }]\n};\nreturn [{ json: { request, fileName } }];"
+      }
+    },
+    {
+      "id": "fb280efb-4879-45a0-aedf-76364f38a962",
+      "name": "Claude: write content pack",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        960,
+        200
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.anthropic.com/v1/messages",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "anthropic-version",
+              "value": "2023-06-01"
+            },
+            {
+              "name": "anthropic-beta",
+              "value": "server-side-fallback-2026-07-01"
+            },
+            {
+              "name": "content-type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.request) }}",
+        "options": {
+          "timeout": 300000
+        }
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "",
+          "name": "Anthropic API key (x-api-key)"
+        }
+      },
+      "notes": "Header Auth credential: name = x-api-key, value = your Anthropic API key."
+    },
+    {
+      "id": "ed8a2fbf-1c15-4399-bd7c-30d422b64532",
+      "name": "Format for review",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1200,
+        200
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const res = $input.first().json;\nif (res.stop_reason === 'refusal') throw new Error('Claude declined this request');\nconst pack = (res.content || []).filter(b => b.type === 'text').map(b => b.text).join('');\nconst fileName = $('Build Claude request (repurpose skill)').first().json.fileName;\nreturn [{ json: { subject: `Content pack ready for review: ${fileName}`, pack } }];"
+      }
+    },
+    {
+      "id": "fb9533e4-791c-4b51-8896-f60a9d224975",
+      "name": "Email pack to reviewer",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        1440,
+        200
+      ],
+      "parameters": {
+        "sendTo": "PASTE_REVIEWER_EMAIL",
+        "subject": "={{ $json.subject }}",
+        "emailType": "text",
+        "message": "=Nothing has been posted. Review, edit and schedule what you like.\n\n{{ $json.pack }}",
+        "options": {}
+      },
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "New transcript in Drive folder": {
+      "main": [
+        [
+          {
+            "node": "Download transcript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download transcript": {
+      "main": [
+        [
+          {
+            "node": "Read text",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read text": {
+      "main": [
+        [
+          {
+            "node": "Build Claude request (repurpose skill)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Claude request (repurpose skill)": {
+      "main": [
+        [
+          {
+            "node": "Claude: write content pack",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Claude: write content pack": {
+      "main": [
+        [
+          {
+            "node": "Format for review",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format for review": {
+      "main": [
+        [
+          {
+            "node": "Email pack to reviewer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

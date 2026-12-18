@@ -1,0 +1,18 @@
+{
+  "name": "ai-marketing-skills",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Claude skills, scripts and n8n workflows for AI-assisted content marketing.",
+  "scripts": {
+    "test": "node --test tools/slop-check/slop-check.test.mjs",
+    "slop": "node tools/slop-check/slop-check.mjs",
+    "carousel": "node tools/carousel/render.mjs",
+    "ads": "node tools/ad-factory/render-ads.mjs",
+    "skill": "node tools/run-skill.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.22.0",
+    "playwright": "^1.63.0"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "passScore": 80,
+  "penaltyPerFinding": 8,
+  "emDashPerWord": 0.01,
+  "moralEnding": "^(because )?(at the end of the day|the lesson|the takeaway|turns out|that's when i realised|that's when i realized|remember:|the real (lesson|win)|sometimes the best|and that's the (power|magic)|in the end)",
+  "patterns": [
+    { "id": "ai-word", "pattern": "\\b(delve|delves|delving|elevate|elevates|unlock|unlocks|unleash|seamless(ly)?|game[- ]changer|tapestry|testament|realm|synergy|leverage|supercharge|revolutioni[sz]e|cutting[- ]edge|robust|holistic|embark|meticulous(ly)?|pivotal|bustling|vibrant|artisanal|curated|crafted|handcrafted)\\b", "why": "Stock AI vocabulary. Readers now spot these instantly.", "fix": "Use the plain word you'd say out loud." },
+    { "id": "ai-phrase", "pattern": "(in today's (fast-paced|digital|ever-changing) world|ever-evolving landscape|navigat(e|ing) the (complexities|world|landscape)|it's important to note|let's dive in|dive deep|look no further|whether you're a .{1,40} or a)", "why": "Filler phrases that signal templated AI copy.", "fix": "Cut it and start with the point." },
+    { "id": "not-x-but-y", "pattern": "(it's not (just )?(about )?[^.]{1,40}[,;—-]+ it's|not just [^.]{1,40}, but)", "why": "'It's not X, it's Y' is the most overused AI construction.", "fix": "Just say Y." },
+    { "id": "hype-word", "pattern": "\\b(amazing|incredible|mind-blowing|insane|next-level|world-class|best-in-class)\\b", "why": "Hype words with no proof behind them.", "fix": "Replace with the specific fact that makes it good." },
+    { "id": "vague-ref", "pattern": "\\b(a (major|leading|top|well-known) (brand|company|player)|many (customers|people|experts) (say|believe|agree)|studies show|research shows)\\b", "why": "Vague reference. Name it or cite it.", "fix": "Name the brand, or link the study, or flag [NEED: source]." },
+    { "id": "engagement-bait", "pattern": "(agree\\?|thoughts\\?|what do you think\\?|drop a .{1,10} in the comments|comment below|like and share)\\s*$", "why": "Generic engagement bait lowers trust.", "fix": "Ask a specific question only your reader can answer, or end on a fact." }
+  ]
+}

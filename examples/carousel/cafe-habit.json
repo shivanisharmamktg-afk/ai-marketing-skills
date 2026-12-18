@@ -1,0 +1,12 @@
+{
+  "name": "cafe-habit",
+  "brand": "brand/brewlane.json",
+  "slides": [
+    { "type": "cover", "photo": "assets/photos/pourover.jpg", "pos": "center 30%", "kicker": "For people who buy coffee at work", "title": "3 cafe coffees a week cost you Rs 3,000 a month.", "em": "Rs 3,000", "size": 104 },
+    { "type": "compare", "title": "Same cup.\nDifferent bill.", "em": "Different bill.", "left": { "label": "Cafe", "text": "Rs 250 a cup. 15 minutes in the queue." }, "right": { "label": "Drip bag at your desk", "text": "Rs 45 a cup. 3 minutes, hot water and a mug.", "em": "Rs 45 a cup." } },
+    { "type": "list", "title": "How a drip bag works", "em": "drip bag", "items": ["Tear the top. Hang it on your mug.", "Pour hot water in three goes.", "Wait 3 minutes. Bin the bag. Drink."] },
+    { "type": "text", "photo": "assets/photos/beans-hands.jpg", "title": "Every pack names the farm.", "em": "the farm.", "body": "Chikmagalur or Coorg. The estate and the farmer are printed on the label." },
+    { "type": "stat", "number": "72 hrs", "label": "from our roaster to the courier. The roast date is on every pack.", "em": "roast date", "source": "Brewlane roast log (demo brand)" },
+    { "type": "cta", "title": "10 cups.\nRs 450.\nNo machine.", "em": "No machine.", "body": "Save this for the next time the cafe queue is 15 people long.", "action": "Link in bio" }
+  ]
+}
