@@ -1,0 +1,46 @@
+{
+  "name": "drip-bag-launch",
+  "title": "Brewlane drip bag launch week",
+  "brief": "Launch drip bags (10 for Rs 450) to first-jobbers who buy cafe coffee at work. Goal: first purchase + follows.",
+  "brand": "brand/brewlane.json",
+  "carousel": {
+    "name": "read-a-coffee-pack",
+    "slides": [
+      { "type": "cover", "photo": "assets/photos/roaster.jpg", "pos": "center 40%", "kicker": "Before you buy your next bag", "title": "The expiry date on your coffee is the wrong date to check.", "em": "wrong date", "size": 100 },
+      { "type": "text", "title": "Most packs say “best before” next year.", "em": "next year.", "body": "That tells you how long it's safe. Not how good it tastes." },
+      { "type": "compare", "title": "Check this instead", "em": "instead", "left": { "label": "Expiry date", "text": "A year away. Says nothing about taste." }, "right": { "label": "Roast date", "text": "Tells you exactly how fresh it is.", "em": "exactly" } },
+      { "type": "list", "title": "On a Brewlane pack", "em": "Brewlane", "items": ["The roast date, big on the front.", "The estate and the farmer who grew it.", "Shipped within 72 hours of roasting."] },
+      { "type": "cta", "title": "No roast date on the pack?\nAsk why.", "em": "Ask why.", "body": "Save this for your next coffee order.", "action": "@brewlane.coffee" }
+    ]
+  },
+  "ads": {
+    "sizes": ["square", "portrait", "story"],
+    "variants": [
+      { "round": 1, "id": "pain-photo", "angle": "Pain", "hookType": "statement", "template": "photo", "photo": "assets/photos/pourover.jpg", "pos": "center 35%", "headline": "Rs 250 for a cafe coffee. Again.", "em": "Again.", "sub": "Or Rs 45 at your desk, in 3 minutes.", "offer": "10 cups · Rs 450", "primaryText": "3 cafe coffees a week is Rs 3,000 a month. A Brewlane drip bag is Rs 45 and takes 3 minutes.", "metaHeadline": "10 drip bags for Rs 450", "cta": "Shop now", "tests": "Angle", "decideOn": "Cost per purchase" },
+      { "round": 1, "id": "objection-type", "angle": "Objection", "hookType": "statement", "template": "type", "headline": "No machine. No barista. Just a mug.", "em": "Just a mug.", "sub": "Specialty coffee in a drip bag. Hot water does the rest.", "offer": "10 cups · Rs 450", "primaryText": "Hang the bag on your mug, pour hot water, wait 3 minutes. Specialty coffee, zero equipment.", "metaHeadline": "Cafe coffee, no machine", "cta": "Shop now", "tests": "Angle", "decideOn": "Cost per purchase" },
+      { "round": 1, "id": "proof-split", "angle": "Proof", "hookType": "statement", "template": "split", "photo": "assets/photos/beans-hands.jpg", "pos": "center 60%", "headline": "Roasted Tuesday. At your door Friday.", "em": "Friday.", "sub": "Every pack shows its roast date and its farm.", "offer": "10 cups · Rs 450", "primaryText": "Every pack shows its roast date and the farm it came from. We ship within 72 hours of roasting.", "metaHeadline": "Coffee with a roast date", "cta": "Shop now", "tests": "Angle", "decideOn": "Cost per purchase" },
+      { "round": 1, "id": "outcome-colour", "angle": "Outcome", "hookType": "number", "template": "type", "bg": "accent", "headline": "A cafe cup at your desk in 3 minutes.", "em": "3 minutes.", "sub": "Hang the bag on your mug. Pour. Wait. Done.", "offer": "10 cups · Rs 450", "primaryText": "Skip the 3 pm cafe run. Brewlane drip bags make a proper cup with hot water and a mug.", "metaHeadline": "Your desk, a better cup", "cta": "Shop now", "tests": "Angle", "decideOn": "Cost per purchase" }
+    ]
+  },
+  "reel": {
+    "scenes": [
+      { "photo": "assets/photos/desk-mug.jpg", "text": "Office coffee machine broken again?", "em": "again?", "seconds": 3 },
+      { "photo": "assets/photos/home-brew.jpg", "text": "Hang a drip bag on your mug.", "seconds": 2.5 },
+      { "photo": "assets/photos/pourover.jpg", "pos": "center 30%", "text": "Pour hot water in three goes.", "seconds": 2.5 },
+      { "photo": "assets/photos/desk-latte.jpg", "text": "Wait 3 minutes. That's it.", "em": "That's it.", "seconds": 2.5 },
+      { "type": "end", "text": "10 cups. Rs 450.\nNo machine.", "em": "No machine.", "sub": "Link in bio", "seconds": 3 }
+    ]
+  },
+  "captions": {
+    "instagram_carousel": "We put the roast date in big type on the front of every pack. It's the thing people mention most in our reviews. Every order ships within 72 hours of roasting.",
+    "instagram_reel": "Filmed on a Tuesday when the office machine gave up. 10 drip bags for Rs 450, link in bio.",
+    "meta_ads": "See primary text per variant in ads/test-plan.csv",
+    "stories": "Office machine broken? Reply DRIP and we'll send you the link."
+  },
+  "schedule": [
+    { "day": "Mon", "time": "9:00", "platform": "Instagram", "asset": "carousel/", "caption": "instagram_carousel" },
+    { "day": "Mon", "time": "all week", "platform": "Meta Ads", "asset": "ads/ (all sizes)", "caption": "meta_ads" },
+    { "day": "Wed", "time": "13:00", "platform": "Instagram Reels", "asset": "reel/reel.mp4", "caption": "instagram_reel" },
+    { "day": "Wed", "time": "13:05", "platform": "Instagram Stories", "asset": "ads/story/outcome-colour.png", "caption": "stories" }
+  ]
+}

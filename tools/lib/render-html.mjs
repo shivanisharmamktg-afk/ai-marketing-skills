@@ -38,7 +38,7 @@ em{white-space:nowrap;font-style:italic;color:${c.accent};font-weight:600}
 .ink em{color:#F2A58F}`;
 }
 
-export async function screenshotAll(pages, { width, height }) {
+export async function screenshotAll(pages, { width, height, transparent = false }) {
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: 1 });
   for (const { html, out } of pages) {
@@ -46,7 +46,7 @@ export async function screenshotAll(pages, { width, height }) {
     await page.setContent(html, { waitUntil: "networkidle" });
     await page.evaluate(() => document.fonts.ready);
     const jpg = /\.jpe?g$/i.test(out);
-    await page.screenshot({ path: out, type: jpg ? "jpeg" : "png", ...(jpg ? { quality: 85 } : {}) });
+    await page.screenshot({ path: out, type: jpg ? "jpeg" : "png", omitBackground: transparent && !jpg, ...(jpg ? { quality: 85 } : {}) });
     console.log("wrote", out);
   }
   await browser.close();

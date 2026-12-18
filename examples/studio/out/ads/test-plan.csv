@@ -1,0 +1,5 @@
+round,variant_id,angle,hook_type,template,image_headline,primary_text,meta_headline,cta,tests,decide_on
+"1","pain-photo","Pain","statement","photo","Rs 250 for a cafe coffee. Again.","3 cafe coffees a week is Rs 3,000 a month. A Brewlane drip bag is Rs 45 and takes 3 minutes.","10 drip bags for Rs 450","Shop now","Angle","Cost per purchase"
+"1","objection-type","Objection","statement","type","No machine. No barista. Just a mug.","Hang the bag on your mug, pour hot water, wait 3 minutes. Specialty coffee, zero equipment.","Cafe coffee, no machine","Shop now","Angle","Cost per purchase"
+"1","proof-split","Proof","statement","split","Roasted Tuesday. At your door Friday.","Every pack shows its roast date and the farm it came from. We ship within 72 hours of roasting.","Coffee with a roast date","Shop now","Angle","Cost per purchase"
+"1","outcome-colour","Outcome","number","type","A cafe cup at your desk in 3 minutes.","Skip the 3 pm cafe run. Brewlane drip bags make a proper cup with hot water and a mug.","Your desk, a better cup","Shop now","Angle","Cost per purchase"

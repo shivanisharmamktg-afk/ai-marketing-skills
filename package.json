@@ -9,7 +9,9 @@
     "slop": "node tools/slop-check/slop-check.mjs",
     "carousel": "node tools/carousel/render.mjs",
     "ads": "node tools/ad-factory/render-ads.mjs",
-    "skill": "node tools/run-skill.mjs"
+    "skill": "node tools/run-skill.mjs",
+    "studio": "node tools/studio/studio.mjs",
+    "pack": "node tools/studio/write-pack.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.22.0",

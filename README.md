@@ -6,6 +6,24 @@ Everything runs on one made-up brand, **Brewlane** (a Bengaluru specialty coffee
 
 ![Carousel rendered by tools/carousel](examples/carousel/out/cafe-habit/_preview.jpg)
 
+## The flagship: content studio
+
+One command turns a campaign pack into a ready-to-post folder:
+
+```
+brief ──► Claude + skills write the pack ──► slop check every line ──► carousel (4:5)
+                                                                   ├─► every ad in 1:1, 4:5 and 9:16
+                                                                   ├─► captioned Reel (MP4 + cover)
+                                                                   └─► captions, schedule, review checklist, zip
+```
+
+```bash
+node tools/studio/write-pack.mjs examples/studio/brief.md my-pack.json   # Claude writes the pack (needs API key)
+node tools/studio/studio.mjs my-pack.json                                 # renders everything
+```
+
+The example run is in [`examples/studio/out/`](examples/studio/out/): 5 carousel slides, 12 ads (4 variants in 3 sizes), a 12-second Reel and the copy check. It takes about 40 seconds on a laptop.
+
 ## What's inside
 
 | # | Project | What it does | Type | Example output |
@@ -17,10 +35,12 @@ Everything runs on one made-up brand, **Brewlane** (a Bengaluru specialty coffee
 | E | [Content ideas engine](skills/content-ideas/SKILL.md) | Pillar-first Instagram ideation with three hook types and a Problem, Pursuit, Payoff arc. Runs weekly on Reddit trends. | Skill + n8n workflow | [idea cards + full build](examples/content-ideas/idea-cards.md) |
 | F | [Answer-first blog (AEO / GEO)](skills/aeo-blog/SKILL.md) | Articles built to be cited by ChatGPT, Perplexity and Google AI Overviews: question H1, 40 to 60 word answer, sourced claims, FAQ schema. | Skill | [article + handoff](examples/aeo-blog/how-long-do-coffee-beans-stay-fresh.md) |
 | G | [LinkedIn posts](skills/linkedin-post/SKILL.md) | Hook and format rules for the feed, plus structure rules from 2026 research on what separates human from AI writing. | Skill | [critique + rewrite](examples/linkedin-post/before-after.md) |
+| H | [Brand pitch](skills/brand-pitch/SKILL.md) | Brand context goes in. Out comes a brand read, 3 campaign ideas, one sample system built for that brand, and a pitch DM. | Skill | uses A to G + studio |
+| I | [Content studio](tools/studio/) + [Reel maker](tools/reel/reel.mjs) | The whole pipeline above. | Node tools | [post pack](examples/studio/out/) |
 
 ![Ad variants rendered by tools/ad-factory](examples/ad-variants/out/_contact-sheet.jpg)
 
-## Why these seven
+## Why these
 
 I read current job descriptions for content, social, growth and AI marketing roles (India and global, December 2026) and built for what they ask for most:
 
@@ -33,6 +53,17 @@ I read current job descriptions for content, social, growth and AI marketing rol
 | Ad creative and copy variants for testing | D |
 | AEO / GEO: getting cited in AI search | F |
 | Founder-led content | G |
+| Ad copy, design and editing done by the marketer themselves | C, D, I |
+
+## Pitching a brand with this kit
+
+1. Run the **brand-pitch** skill with the brand's site, socials and the JD.
+2. Copy `brand/brewlane.json`, change the colours and fonts to theirs, and point the pack at it.
+3. Have Claude write a pack for one of the campaign ideas, then run the studio.
+4. Send the short pitch DM with a link to the rendered pack, labelled as an unsolicited concept.
+
+## Free tools
+No subscriptions needed. See [`setup/free-tools.md`](setup/free-tools.md) for n8n on your laptop, Make and ManyChat free plans, and the Claude API.
 
 ## Quick start
 
@@ -50,6 +81,9 @@ node tools/carousel/render.mjs examples/carousel/cafe-habit.json
 
 # Render ad variants + test plan
 node tools/ad-factory/render-ads.mjs examples/ad-variants/ads.json
+
+# Full content studio run
+node tools/studio/studio.mjs examples/studio/drip-bag-launch.json
 
 # Run any skill with the Claude API
 ant auth login        # or: export ANTHROPIC_API_KEY=...
@@ -87,8 +121,9 @@ Nothing posts automatically. Every flow ends with a person reviewing the output.
 
 ```
 brand/          demo brand brief (text) and design tokens (JSON)
-skills/         7 Claude skills
-tools/          slop-check, carousel renderer, ad factory, run-skill CLI
+skills/         8 Claude skills
+tools/          studio, reel maker, slop-check, carousel renderer, ad factory, run-skill CLI
+setup/          free tools setup guide
 workflows/n8n/  importable n8n workflows
 examples/       real inputs and outputs for every project
 assets/photos/  stock photos used in examples (Pixabay, credits in credits.json)
